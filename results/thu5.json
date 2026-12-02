@@ -1,0 +1,97 @@
+{
+  "name": "thu5",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Thêm offline FDA chuyển màu ảnh synth sang ảnh thật kèm dán vật thể nhỏ (car, person) để kéo AP50 person.",
+    "real": 3,
+    "synth": {
+      "count": 100,
+      "night": 0,
+      "fog": 0
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.4,
+      "mosaic": 0.8
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "synth",
+      "style": "fda",
+      "paste_car": 2,
+      "paste_person": 3,
+      "blur": 0.8,
+      "jpeg": 25
+    },
+    "iterations": 1000,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 100,
+    "augmented": 100
+  },
+  "device": "0",
+  "train_seconds": 112,
+  "labels": "d8ececf48a41",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 25,
+        "tp": 13,
+        "fp": 12,
+        "ap50": 40.8,
+        "recall": 52.0,
+        "precision": 52.0
+      },
+      "car": {
+        "support": 108,
+        "tp": 69,
+        "fp": 20,
+        "ap50": 69.2,
+        "recall": 63.9,
+        "precision": 77.5
+      },
+      "all": {
+        "support": 133,
+        "tp": 82,
+        "fp": 32,
+        "ap50": 55.0,
+        "recall": 61.7,
+        "precision": 71.9
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      }
+    }
+  }
+}
